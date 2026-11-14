@@ -207,11 +207,27 @@ async function main() {
     const users = await admin('/api/users');
     check('админ видит права пользователя', users.json.users.find((u) => u.id === userId).permissions.length === 2);
 
+    const assigneeTask = await admin(`/api/sections/${sectionA}/tasks`, {
+      method: 'POST',
+      body: { title: 'Задача ответственному', assigneeId: userId },
+    });
+    check('задача назначена ответственному', assigneeTask.status === 201 && assigneeTask.json.task.assigneeName === 'Петров П.П.');
+    const assigneeTaskId = assigneeTask.json.task.id;
+
     const petrov = makeClient();
     const login = await petrov('/api/login', { method: 'POST', body: { login: 'petrov', password: 'petrov123' } });
     check('вход пользователя', login.status === 200 && login.json.user.login === 'petrov');
     check('пользователь видит только доступные разделы', login.json.sections.length === 2);
     check('чужая ветка не видна', !login.json.sections.some((s) => s.id === sectionB));
+
+    const doneByAssignee = await petrov(`/api/tasks/${assigneeTaskId}`, { method: 'PATCH', body: { done: true } });
+    check('ответственный может отметить «Выполнено»', doneByAssignee.status === 200 && doneByAssignee.json.task.done === true);
+    const acceptByAssignee = await petrov(`/api/tasks/${assigneeTaskId}`, { method: 'PATCH', body: { accepted: true } });
+    check('ответственный не может принять задачу', acceptByAssignee.status === 403);
+    const renameByAssignee = await petrov(`/api/tasks/${assigneeTaskId}`, { method: 'PATCH', body: { title: 'Другое' } });
+    check('ответственный не может менять название', renameByAssignee.status === 403);
+    const doneNotAssignee = await petrov(`/api/tasks/${taskA.id}`, { method: 'PATCH', body: { done: true } });
+    check('не ответственный не может отметить', doneNotAssignee.status === 403);
 
     const forbiddenEdit = await petrov(`/api/tasks/${taskA.id}`, { method: 'PATCH', body: { title: 'Взлом' } });
     check('чтение без правки запрещено (403)', forbiddenEdit.status === 403);
@@ -263,7 +279,7 @@ async function main() {
     check('пользователь удалён', deletion.status === 200);
 
     const db = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'db.json'), 'utf8'));
-    check('база записана на диск', db.users.length === 1 && db.tasks.length === 1);
+    check('база записана на диск', db.users.length === 1 && db.tasks.length === 2);
     check('в базе новая схема', db.schema === 2);
     check('все задачи мигрированы', db.tasks.every((t) => typeof t.canceled === 'boolean' && 'recurrence' in t));
   } finally {

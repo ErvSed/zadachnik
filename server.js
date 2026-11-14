@@ -472,8 +472,13 @@ async function handleApi(req, res, url) {
     const perms = permsFor(user, task.sectionId);
 
     if (method === 'PATCH') {
-      if (!perms.edit) return fail(res, 403, 'Нет права редактировать задачи в этом разделе');
       const body = await readJsonBody(req);
+      const isAssignee = Boolean(task.assigneeId && task.assigneeId === user.id);
+      if (!perms.edit) {
+        if (!isAssignee) return fail(res, 403, 'Нет права редактировать задачи в этом разделе');
+        const allowed = Object.keys(body).every((key) => key === 'done');
+        if (!allowed) return fail(res, 403, 'Ответственный может отмечать только «Выполнено»');
+      }
       if (body.title !== undefined) {
         task.title = textValue(body.title, { min: 1, max: 300, field: 'Задача' });
       }

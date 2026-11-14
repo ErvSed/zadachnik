@@ -29,6 +29,7 @@ const state = {
   tasks: [],
   loading: false,
   filter: 'open',
+  assignee: '',
   query: '',
   view: 'tasks',
   admin: null,
@@ -103,7 +104,23 @@ async function refreshSummary() {
 
 function loadGlobalData() {
   refreshSummary();
-  loadDirectory().then(() => renderAddForm());
+  loadDirectory().then(() => {
+    renderAddForm();
+    renderAssigneeFilter();
+  });
+}
+
+function renderAssigneeFilter() {
+  if (!els.assigneeFilter) return;
+  const current = state.assignee;
+  clear(els.assigneeFilter);
+  els.assigneeFilter.append(h('option', { value: '' }, 'Все ответственные'));
+  for (const user of state.directory) {
+    els.assigneeFilter.append(h('option', { value: user.id, selected: user.id === current }, user.name));
+  }
+  const exists = state.directory.some((user) => user.id === current);
+  if (!exists) state.assignee = '';
+  els.assigneeFilter.value = exists ? current : '';
 }
 
 /* =========================================================
@@ -302,8 +319,18 @@ function renderShell() {
     }, 160),
   });
 
+  els.assigneeFilter = h('select', {
+    class: 'input filter-assignee',
+    'aria-label': 'Фильтр по ответственному',
+    onChange: (event) => {
+      state.assignee = event.target.value;
+      renderTasks();
+    },
+  }, h('option', { value: '' }, 'Все ответственные'));
+
   const toolbar = h('div', { class: 'toolbar' },
     h('label', { class: 'search' }, icon('search'), els.searchInput),
+    els.assigneeFilter,
     els.filterChips,
   );
 
@@ -938,6 +965,7 @@ function visibleTasks() {
     if (state.filter === 'hot' && !isHot(task)) return false;
     if (state.filter === 'archive' && !isArchived(task)) return false;
     if (state.filter === 'canceled' && !task.canceled) return false;
+    if (state.assignee && task.assigneeId !== state.assignee) return false;
     if (query) {
       const haystack = [task.title, task.assigneeName || '', ...(task.comments || []).map((c) => c.text)].join(' ').toLowerCase();
       if (!haystack.includes(query)) return false;
@@ -1006,7 +1034,9 @@ function renderTasks() {
               onClick: () => {
                 state.filter = 'all';
                 state.query = '';
+                state.assignee = '';
                 els.searchInput.value = '';
+                if (els.assigneeFilter) els.assigneeFilter.value = '';
                 renderFilterChips();
                 renderTasks();
               },
@@ -1046,7 +1076,9 @@ function taskRow(task, editable) {
   const overdue = isOverdue(task);
   const hot = isHot(task);
   const last = task.comments && task.comments.length ? task.comments[task.comments.length - 1] : null;
-  const canToggle = editable && !task.canceled;
+  const isAssignee = Boolean(task.assigneeId && task.assigneeId === state.user.id);
+  const canDone = (editable || isAssignee) && !task.canceled;
+  const canAccept = editable && !task.canceled;
   const timestamps = [
     task.doneAt ? `Выполнено: ${fmtDateTime(task.doneAt)}${task.doneBy ? ' · ' + task.doneBy : ''}` : '',
     task.acceptedAt ? `Принято: ${fmtDateTime(task.acceptedAt)}${task.acceptedBy ? ' · ' + task.acceptedBy : ''}` : '',
@@ -1101,8 +1133,8 @@ function taskRow(task, editable) {
     },
   },
     h('div', { class: 'task-checks' },
-      checkButton('done', task.done, 'Выполнено', (btn) => toggleTask(task, 'done', btn), !canToggle),
-      checkButton('accepted', task.accepted, 'Принято', (btn) => toggleTask(task, 'accepted', btn), !canToggle),
+      checkButton('done', task.done, 'Выполнено', (btn) => toggleTask(task, 'done', btn), !canDone),
+      checkButton('accepted', task.accepted, 'Принято', (btn) => toggleTask(task, 'accepted', btn), !canAccept),
     ),
     h('div', { class: 'task-main' },
       h('div', { class: 'task-title' }, task.title),
@@ -1150,6 +1182,7 @@ function openTaskModal(task) {
   const section = currentSection();
   const canEdit = Boolean(section && section.can.edit);
   const isAdmin = state.user.role === 'admin';
+  const isAssignee = Boolean(task.assigneeId && task.assigneeId === state.user.id);
   const canDeleteComment = (comment) => canEdit || isAdmin || comment.authorId === state.user.id;
   const locked = Boolean(task.canceled);
 
@@ -1162,7 +1195,7 @@ function openTaskModal(task) {
     'aria-label': 'Название задачи',
   });
   const dueInput = h('input', { class: 'input', type: 'date', value: task.dueDate || '', disabled: !canEdit || locked });
-  const doneCheck = h('input', { type: 'checkbox', checked: Boolean(task.done), disabled: !canEdit || locked });
+  const doneCheck = h('input', { type: 'checkbox', checked: Boolean(task.done), disabled: (!canEdit && !isAssignee) || locked });
   const acceptedCheck = h('input', { type: 'checkbox', checked: Boolean(task.accepted), disabled: !canEdit || locked });
 
   const assigneeSelect = h('select', { class: 'input', disabled: !canEdit || locked, 'aria-label': 'Ответственный' },
