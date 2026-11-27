@@ -1624,6 +1624,14 @@ function renderAdmin() {
     })),
   );
 
+  const dataPanel = h('section', { class: 'panel', style: { gridColumn: '1 / -1' } },
+    h('div', { class: 'panel-head' }, h('h2', { class: 'panel-title' }, 'Данные')),
+    h('div', { class: 'panel-hint' }, 'Полная резервная копия базы в JSON: пользователи, разделы, права, задачи и комментарии. Сессии в файл не включаются.'),
+    h('div', { class: 'panel-actions' },
+      h('a', { class: 'btn btn-ghost btn-sm', href: '/api/export', download: '' }, icon('download'), 'Скачать базу (JSON)'),
+    ),
+  );
+
   clear(els.adminView);
   els.adminView.append(
     h('div', { class: 'admin-head' },
@@ -1644,6 +1652,7 @@ function renderAdmin() {
         h('div', { class: 'panel-hint' }, 'Разделы создают пользователи. Администратор может удалить раздел вместе с задачами.'),
         sectionsTable,
       ),
+      dataPanel,
     ),
   );
 }

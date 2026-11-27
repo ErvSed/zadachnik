@@ -565,6 +565,20 @@ async function handleApi(req, res, url) {
     return sendJson(res, 200, { ok: true });
   }
 
+  /* --- экспорт базы (только администратор) --- */
+  if (route[0] === 'export' && method === 'GET') {
+    if (user.role !== 'admin') return fail(res, 403, 'Экспорт доступен только администратору');
+    const stamp = new Date().toISOString().slice(0, 10);
+    const payload = JSON.stringify({ ...db, sessions: [] }, null, 2);
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Content-Disposition': `attachment; filename="zadachnik-db-${stamp}.json"`,
+      'Content-Length': Buffer.byteLength(payload),
+      'Cache-Control': 'no-store',
+    });
+    return res.end(payload);
+  }
+
   /* --- сводка по всем разделам --- */
   if (route[0] === 'summary' && method === 'GET') {
     const sections = visibleSections(user);

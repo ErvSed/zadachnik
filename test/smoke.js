@@ -51,7 +51,7 @@ function makeClient() {
     } catch {
       json = null;
     }
-    return { status: response.status, json, text };
+    return { status: response.status, json, text, headers: response.headers };
   };
 }
 
@@ -252,6 +252,16 @@ async function main() {
 
     const summaryForPetrov = await petrov('/api/summary');
     check('сводка пользователя только по его разделам', summaryForPetrov.status === 200 && summaryForPetrov.json.sections.length === 2);
+
+    console.log('\nЭкспорт базы');
+    const exported = await admin('/api/export');
+    check('экспорт отдаётся', exported.status === 200 && exported.text.length > 100);
+    check('файл приходит как вложение', String(exported.headers.get('content-disposition') || '').includes('attachment'));
+    const exportedDb = JSON.parse(exported.text);
+    check('в экспорте есть задачи', Array.isArray(exportedDb.tasks) && exportedDb.tasks.length > 0);
+    check('сессии в экспорт не попадают', Array.isArray(exportedDb.sessions) && exportedDb.sessions.length === 0);
+    const exportForbidden = await petrov('/api/export');
+    check('экспорт закрыт для пользователя', exportForbidden.status === 403);
 
     console.log('\nУдаление раздела с подразделами');
     const removed = await admin(`/api/sections/${sectionB}`, { method: 'DELETE' });

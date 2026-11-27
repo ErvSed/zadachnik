@@ -35,6 +35,7 @@ export function toast(message, { tone = 'info', duration = 4200, action = null }
 
 export function openModal(content, { className = '', onClose = null, autofocus = true } = {}) {
   const dialog = h('dialog', { class: (`modal ${className}`).trim() });
+  content.classList.add('modal-shell');
   dialog.appendChild(content);
   document.getElementById('modalRoot').appendChild(dialog);
 

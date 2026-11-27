@@ -1,5 +1,5 @@
 ﻿/* =========================================================
-   Р вЂ”Р В°Р Т‘Р В°РЎвЂЎР Р…Р С‘Р С” РІР‚вЂќ РЎРѓРЎвЂљР С‘Р В»Р С‘
+   Р В РІР‚вЂќР В Р’В°Р В РўвЂР В Р’В°Р РЋРІР‚РЋР В Р вЂ¦Р В РЎвЂР В РЎвЂќ Р Р†Р вЂљРІР‚Сњ Р РЋР С“Р РЋРІР‚С™Р В РЎвЂР В Р’В»Р В РЎвЂ
    ========================================================= */
 :root {
   color-scheme: light;
@@ -118,7 +118,7 @@ svg { display: block; }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 
-/* ---------- Р С”Р Р…Р С•Р С—Р С”Р С‘ ---------- */
+/* ---------- Р В РЎвЂќР В Р вЂ¦Р В РЎвЂўР В РЎвЂ”Р В РЎвЂќР В РЎвЂ ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -164,7 +164,7 @@ svg { display: block; }
 .icon-btn:hover { background: var(--surface-hover); color: var(--text); }
 .icon-btn.danger:hover { background: var(--danger-soft); color: var(--danger); }
 
-/* ---------- Р С—Р С•Р В»РЎРЏ ---------- */
+/* ---------- Р В РЎвЂ”Р В РЎвЂўР В Р’В»Р РЋР РЏ ---------- */
 .input, .textarea {
   width: 100%;
   padding: 8px 11px;
@@ -214,7 +214,7 @@ select.input {
 .switch { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); cursor: pointer; }
 .switch input { width: 16px; height: 16px; accent-color: var(--accent); }
 
-/* ---------- Р Р†РЎвЂ¦Р С•Р Т‘ ---------- */
+/* ---------- Р В Р вЂ Р РЋРІР‚В¦Р В РЎвЂўР В РўвЂ ---------- */
 .auth {
   min-height: 100dvh;
   display: flex;
@@ -261,7 +261,7 @@ select.input {
 }
 .brand-mark svg { width: 20px; height: 20px; }
 
-/* ---------- Р С”Р В°РЎР‚Р С”Р В°РЎРѓ ---------- */
+/* ---------- Р В РЎвЂќР В Р’В°Р РЋР вЂљР В РЎвЂќР В Р’В°Р РЋР С“ ---------- */
 .shell { min-height: 100dvh; display: flex; flex-direction: column; }
 
 .topbar {
@@ -314,7 +314,7 @@ select.input {
   flex: 1;
 }
 
-/* ---------- РЎРѓР В°Р в„–Р Т‘Р В±Р В°РЎР‚ ---------- */
+/* ---------- Р РЋР С“Р В Р’В°Р В РІвЂћвЂ“Р В РўвЂР В Р’В±Р В Р’В°Р РЋР вЂљ ---------- */
 .sidebar {
   position: sticky;
   top: 78px;
@@ -371,7 +371,7 @@ select.input {
 .section-item.is-active .section-count { background: var(--surface); color: var(--accent); }
 .sections-empty { padding: 10px; font-size: 12.5px; color: var(--muted); }
 
-/* ---------- Р С•РЎРѓР Р…Р С•Р Р†Р Р…Р В°РЎРЏ РЎвЂЎР В°РЎРѓРЎвЂљРЎРЉ ---------- */
+/* ---------- Р В РЎвЂўР РЋР С“Р В Р вЂ¦Р В РЎвЂўР В Р вЂ Р В Р вЂ¦Р В Р’В°Р РЋР РЏ Р РЋРІР‚РЋР В Р’В°Р РЋР С“Р РЋРІР‚С™Р РЋР Р‰ ---------- */
 .main { min-width: 0; }
 .section-head {
   display: flex;
@@ -445,7 +445,7 @@ select.input {
 .chip.is-active { background: var(--text); color: var(--surface); border-color: var(--text); }
 .chip-count { font-size: 11px; opacity: 0.7; font-variant-numeric: tabular-nums; }
 
-/* ---------- Р Т‘Р С•Р В±Р В°Р Р†Р В»Р ВµР Р…Р С‘Р Вµ ---------- */
+/* ---------- Р В РўвЂР В РЎвЂўР В Р’В±Р В Р’В°Р В Р вЂ Р В Р’В»Р В Р’ВµР В Р вЂ¦Р В РЎвЂР В Р’Вµ ---------- */
 .add-wrap { margin-bottom: 12px; }
 .add-form {
   display: flex;
@@ -470,7 +470,7 @@ select.input {
 }
 .locked-note svg { width: 16px; height: 16px; }
 
-/* ---------- РЎРѓР С—Р С‘РЎРѓР С•Р С” Р В·Р В°Р Т‘Р В°РЎвЂЎ ---------- */
+/* ---------- Р РЋР С“Р В РЎвЂ”Р В РЎвЂР РЋР С“Р В РЎвЂўР В РЎвЂќ Р В Р’В·Р В Р’В°Р В РўвЂР В Р’В°Р РЋРІР‚РЋ ---------- */
 .task-list {
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -591,7 +591,7 @@ select.input {
 .empty .btn { margin-top: 6px; }
 .task-list .empty { border: none; background: transparent; }
 
-/* ---------- Р СР С•Р Т‘Р В°Р В»РЎРЉР Р…РЎвЂ№Р Вµ Р С•Р С”Р Р…Р В° ---------- */
+/* ---------- Р В РЎВР В РЎвЂўР В РўвЂР В Р’В°Р В Р’В»Р РЋР Р‰Р В Р вЂ¦Р РЋРІР‚в„–Р В Р’Вµ Р В РЎвЂўР В РЎвЂќР В Р вЂ¦Р В Р’В° ---------- */
 dialog.modal {
   width: min(760px, calc(100vw - 32px));
   max-height: calc(100vh - 48px);
@@ -636,7 +636,7 @@ dialog.modal-task { width: min(820px, calc(100vw - 32px)); }
 .title-input:focus { border-color: var(--accent); background: var(--surface); box-shadow: 0 0 0 3px var(--accent-soft); }
 .title-input:disabled { color: var(--text); }
 
-.modal-body { padding: 18px 20px; overflow: auto; flex: 1; }
+.modal-body { padding: 18px 20px; overflow: auto; flex: 1; min-height: 0; }
 .modal-foot {
   display: flex;
   align-items: center;
@@ -734,7 +734,7 @@ dialog.modal-task { width: min(820px, calc(100vw - 32px)); }
 .composer { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
 .composer-actions { display: flex; align-items: center; gap: 8px; }
 
-/* ---------- Р В°Р Т‘Р СР С‘Р Р…Р С‘РЎРѓРЎвЂљРЎР‚Р С‘РЎР‚Р С•Р Р†Р В°Р Р…Р С‘Р Вµ ---------- */
+/* ---------- Р В Р’В°Р В РўвЂР В РЎВР В РЎвЂР В Р вЂ¦Р В РЎвЂР РЋР С“Р РЋРІР‚С™Р РЋР вЂљР В РЎвЂР РЋР вЂљР В РЎвЂўР В Р вЂ Р В Р’В°Р В Р вЂ¦Р В РЎвЂР В Р’Вµ ---------- */
 .admin-view { display: flex; flex-direction: column; gap: 16px; }
 .admin-head { display: flex; align-items: center; gap: 12px; }
 .admin-title { font-size: 22px; font-weight: 720; letter-spacing: -0.02em; }
@@ -812,7 +812,7 @@ dialog.modal-task { width: min(820px, calc(100vw - 32px)); }
 .perm-cell { display: flex; justify-content: center; cursor: pointer; }
 .perm-cell input { width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; }
 
-/* ---------- РЎвЂљР С•РЎРѓРЎвЂљРЎвЂ№ ---------- */
+/* ---------- Р РЋРІР‚С™Р В РЎвЂўР РЋР С“Р РЋРІР‚С™Р РЋРІР‚в„– ---------- */
 .toasts {
   position: fixed;
   right: 16px;
@@ -848,7 +848,7 @@ dialog.modal-task { width: min(820px, calc(100vw - 32px)); }
 .toast-text { min-width: 0; line-height: 1.4; }
 .toast-action { margin-left: auto; }
 
-/* ---------- Р В°Р Т‘Р В°Р С—РЎвЂљР С‘Р Р† ---------- */
+/* ---------- Р В Р’В°Р В РўвЂР В Р’В°Р В РЎвЂ”Р РЋРІР‚С™Р В РЎвЂР В Р вЂ  ---------- */
 @media (max-width: 1100px) {
   .admin-grid { grid-template-columns: minmax(0, 1fr); }
 }
@@ -895,7 +895,7 @@ dialog.modal-task { width: min(820px, calc(100vw - 32px)); }
   *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }
 
-/* ---------- Р»РµРіРµРЅРґР° РѕС‚РјРµС‚РѕРє ---------- */
+/* ---------- Р В»Р ВµР С–Р ВµР Р…Р Т‘Р В° Р С•РЎвЂљР СР ВµРЎвЂљР С•Р С” ---------- */
 .list-legend {
   display: flex;
   align-items: center;
@@ -943,13 +943,13 @@ dialog.modal-task { width: min(820px, calc(100vw - 32px)); }
 .tcheck-done.is-on:disabled:hover { background: var(--done); }
 .tcheck-accept.is-on:disabled:hover { background: var(--accept); }
 
-/* РїРѕР»РѕСЃР° СЂР°Р·РґРµР»РѕРІ РЅР° С‚РµР»РµС„РѕРЅРµ вЂ” Р±РµР· РІРёРґРёРјРѕРіРѕ СЃРєСЂРѕР»Р»Р±Р°СЂР° */
+/* Р С—Р С•Р В»Р С•РЎРѓР В° РЎР‚Р В°Р В·Р Т‘Р ВµР В»Р С•Р Р† Р Р…Р В° РЎвЂљР ВµР В»Р ВµРЎвЂћР С•Р Р…Р Вµ РІР‚вЂќ Р В±Р ВµР В· Р Р†Р С‘Р Т‘Р С‘Р СР С•Р С–Р С• РЎРѓР С”РЎР‚Р С•Р В»Р В»Р В±Р В°РЎР‚Р В° */
 @media (max-width: 900px) {
   .sections { scrollbar-width: none; }
   .sections::-webkit-scrollbar { display: none; }
 }
 
-/* ---------- СЃСЃС‹Р»РєРё РЅР° GitHub ---------- */
+/* ---------- РЎРѓРЎРѓРЎвЂ№Р В»Р С”Р С‘ Р Р…Р В° GitHub ---------- */
 a.icon-btn { color: var(--text-2); text-decoration: none; }
 a.icon-btn:hover { color: var(--text); text-decoration: none; }
 .auth-footer { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
@@ -957,7 +957,7 @@ a.icon-btn:hover { color: var(--text); text-decoration: none; }
 .auth-footer a:hover { color: var(--accent); text-decoration: underline; }
 .auth-sep { opacity: 0.6; }
 
-/* ---------- подразделы, сводка, отметки ---------- */
+/* ---------- РїРѕРґСЂР°Р·РґРµР»С‹, СЃРІРѕРґРєР°, РѕС‚РјРµС‚РєРё ---------- */
 .section-item.is-child { color: var(--muted); }
 .section-item.is-child.is-active { color: var(--accent); }
 .section-branch { color: var(--border-strong); font-size: 12px; flex: none; }
@@ -1063,14 +1063,14 @@ a.icon-btn:hover { color: var(--text); text-decoration: none; }
 .task.is-canceled .task-title { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--danger) 50%, transparent); }
 .task.is-archived .task-title { color: var(--muted); }
 
-/* форма добавления: ответственный */
+/* С„РѕСЂРјР° РґРѕР±Р°РІР»РµРЅРёСЏ: РѕС‚РІРµС‚СЃС‚РІРµРЅРЅС‹Р№ */
 .add-assignee { flex: 0 0 170px; border-color: transparent; background: var(--surface-soft); }
 
 .form-row { display: flex; gap: 10px; align-items: flex-start; }
 .form-row > .field { flex: 1 1 0; min-width: 0; }
 .repeat-interval { flex: 0 0 96px; }
 
-/* таблица сводки */
+/* С‚Р°Р±Р»РёС†Р° СЃРІРѕРґРєРё */
 .modal-summary { width: min(900px, calc(100vw - 32px)); }
 .summary-table th, .summary-table td { padding: 9px 12px; }
 .summary-table td:not(:first-child), .summary-table th:not(:first-child) { text-align: center; }
@@ -1087,7 +1087,7 @@ a.icon-btn:hover { color: var(--text); text-decoration: none; }
   .summary-table th, .summary-table td { padding: 7px 8px; }
 }
 
-/* ---------- служебные блоки ---------- */
+/* ---------- СЃР»СѓР¶РµР±РЅС‹Рµ Р±Р»РѕРєРё ---------- */
 .callout {
   display: flex;
   gap: 9px;
@@ -1110,7 +1110,7 @@ a.icon-btn:hover { color: var(--text); text-decoration: none; }
   .topbar .admin-btn .btn-label { display: none; }
 }
 
-/* отметки «на приёмке» и подраздел в строке задачи */
+/* РѕС‚РјРµС‚РєРё В«РЅР° РїСЂРёС‘РјРєРµВ» Рё РїРѕРґСЂР°Р·РґРµР» РІ СЃС‚СЂРѕРєРµ Р·Р°РґР°С‡Рё */
 .badge-review {
   display: inline-flex;
   align-items: center;
@@ -1137,8 +1137,13 @@ a.icon-btn:hover { color: var(--text); text-decoration: none; }
 }
 .sub-note { color: var(--muted); font-size: 11.5px; }
 
-/* фильтр по ответственному */
+/* С„РёР»СЊС‚СЂ РїРѕ РѕС‚РІРµС‚СЃС‚РІРµРЅРЅРѕРјСѓ */
 .filter-assignee { flex: 0 0 190px; height: 38px; }
 @media (max-width: 620px) {
   .filter-assignee { flex: 1 1 100%; }
 }
+
+.panel-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 16px 16px; }
+
+/* каркас модального окна: голова/тело/подвал с прокруткой тела */
+.modal-shell { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
